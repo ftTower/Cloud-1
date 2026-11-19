@@ -1,0 +1,31 @@
+projet-ansible/
+├── ansible.cfg                 # Configuration globale d'Ansible (évite les options à rallonge)
+├── Vagrantfile                 # Définition de votre VM locale ec2-sim
+│
+├── inventories/                # Dossier regroupant vos différents environnements
+│   ├── local/
+│   │   └── hosts.ini           # Inventaire pointant vers Vagrant (192.168.56.10)
+│   └── aws/
+│       └── hosts.ini           # Futur inventaire pointant vers vos vraies IPs EC2
+│
+├── group_vars/                 # Variables appliquées automatiquement à un groupe d'hôtes
+│   ├── all.yml                 # Variables communes à tous les serveurs (ex: timezone, paquets de base)
+│   └── aws_ec2.yml             # Variables spécifiques au groupe [aws_ec2] (ex: port_http: 80)
+│
+├── playbooks/                  # Vos points d'entrée (déploiement et maintenance)
+│   ├── site.yml                # Playbook maître qui déploie toute l'infrastructure
+│   ├── webservers.yml          # Déploiement spécifique du serveur web
+│   └── maintenance.yml         # Tâches d'entretien (mises à jour OS, nettoyage)
+│
+└── roles/                      # Briques réutilisables et modulaires (le cœur d'Ansible)
+    └── nginx/                  # Exemple d'un rôle dédié à Nginx
+        ├── tasks/
+        │   └── main.yml        # Liste des tâches (installation, copie config)
+        ├── handlers/
+        │   └── main.yml        # Actions déclenchées sur changement (ex: reload nginx)
+        ├── templates/
+        │   └── nginx.conf.j2   # Fichiers de config dynamiques (Jinja2)
+        ├── files/
+        │   └── index.html      # Fichiers statiques à copier tels quels
+        └── defaults/
+            └── main.yml        # Variables par défaut du rôle (surchargeables dans group_vars)
