@@ -1,19 +1,19 @@
 
 #!==== VAGRANT ============================================================
 
-VAGRANT_DIR := .
+# VAGRANT_DIR := .
 
-up:
-	VAGRANT_CWD=$(VAGRANT_DIR) vagrant up
+# up:
+# 	VAGRANT_CWD=$(VAGRANT_DIR) vagrant up
 
-ssh:
-	VAGRANT_CWD=$(VAGRANT_DIR) vagrant ssh
+# ssh:
+# 	VAGRANT_CWD=$(VAGRANT_DIR) vagrant ssh
 
-halt:
-	VAGRANT_CWD=$(VAGRANT_DIR) vagrant halt
+# halt:
+# 	VAGRANT_CWD=$(VAGRANT_DIR) vagrant halt
 
-destroy:
-	VAGRANT_CWD=$(VAGRANT_DIR) vagrant destroy -f
+# destroy:
+# 	VAGRANT_CWD=$(VAGRANT_DIR) vagrant destroy -f
 
 #!=========================================================================
 
@@ -21,11 +21,13 @@ destroy:
 
 PLAYBOOK_DIR := ./playbooks
 LOCAL_INVENTORY := ./inventories/local/hosts.ini
+AWS_INVENTORY := ./inventories/aws/hosts.ini
 
-deploy: up
-	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml
 
-restart: destroy deploy
+deploy:
+	ansible-playbook -i $(AWS_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml
+
+# restart: destroy deploy
 
 #*=========================================================================
 

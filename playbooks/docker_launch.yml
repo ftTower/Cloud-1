@@ -31,6 +31,22 @@
         project_src: "{{ dst_docker_folder }}/{{ base_docker_folder }}"
         state: present
 
+    - name: Synchroniser l'URL WordPress avec l'IP actuelle de l'inventaire
+      ansible.builtin.command:
+        cmd: >
+          docker compose exec -T wordpress bash -c "
+          if [ ! -f /usr/local/bin/wp ]; then
+            curl -sL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp && chmod +x /usr/local/bin/wp;
+          fi;
+          wp option update {{ item }} 'http://{{ ansible_host | default(ansible_default_ipv4.address) }}' --allow-root"
+      loop:
+        - home
+        - siteurl
+      args:
+        chdir: "{{ dst_docker_folder }}/docker"
+      changed_when: false
+      
+
     - name: Display machine ip's
       ansible.builtin.debug:
         msg:
