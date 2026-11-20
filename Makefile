@@ -17,39 +17,15 @@ destroy:
 
 #!=========================================================================
 
-#*=========================================================================
+#*==== ANSIBLE ============================================================
 
 PLAYBOOK_DIR := ./playbooks
 LOCAL_INVENTORY := ./inventories/local/hosts.ini
 
-test: up
-	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/docker.yml
+deploy: up
+	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml
 
+restart: destroy deploy
 
 #*=========================================================================
 
-# DOCKER_FILE_PATH:=./dock/
-
-# all: start
-
-# #* ================ START/STOP =======================
-
-# start:
-# 	docker compose -p web -f ${DOCKER_FILE_PATH}/docker-compose.yaml up -d  
-
-# stop:
-# 	docker compose -p web -f ${DOCKER_FILE_PATH}/docker-compose.yaml down 
-
-# #& ================ INSPECTION =======================
-
-# inspect:
-# 	@docker volume ls
-# 	@docker ps -a
-
-# #! ================ NETTOYAGE =======================
-
-# volume_prune:
-# 	docker volume prune --all
-
-# clean:
-# 	docker compose -p web -f ${DOCKER_FILE_PATH}/docker-compose.yaml down -v 

@@ -1,6 +1,8 @@
 Vagrant.configure("2") do |config|
   # Image Ubuntu 22.04 LTS (équivalent AMI Ubuntu sur AWS)
   config.vm.box = "ubuntu/jammy64"
+  # config.vm.box = "generic/ubuntu2204"
+
 
   config.vm.define "ec2-sim" do |aws|
     aws.vm.hostname = "ip-172-31-10-15"
@@ -22,5 +24,6 @@ Vagrant.configure("2") do |config|
       chmod 700 /home/demo/.ssh
       chmod 600 /home/demo/.ssh/authorized_keys
     SHELL
+  
   end
 end

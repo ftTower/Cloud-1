@@ -1,0 +1,39 @@
+---
+- hosts: all
+  become: true
+  vars:
+    base_docker_folder: docker
+    src_docker_folder: ../docker
+    dst_docker_folder: /opt
+
+
+  tasks:
+    - name : create dest folder
+      ansible.builtin.file:
+        path: "{{ dst_docker_folder }}"
+        state: directory
+        mode: '0755'
+
+    - name : transfer docker folder
+      ansible.builtin.copy:
+        src: "{{ src_docker_folder }}"
+        dest: "{{ dst_docker_folder }}"
+        mode: '0644'
+
+    - name : Secure .env
+      ansible.builtin.file:
+        path: "{{ dst_docker_folder }}/{{ base_docker_folder }}/.env"
+        mode: '0600'
+
+
+    - name : Launch docker-compose file
+      community.docker.docker_compose_v2:
+        project_src: "{{ dst_docker_folder }}/{{ base_docker_folder }}"
+        state: present
+
+    - name: Display machine ip's
+      ansible.builtin.debug:
+        msg:
+          - "Déploiement terminé sur {{ inventory_hostname }} !"
+          - "IP de connexion (Inventaire) : {{ ansible_host | default(ansible_default_ipv4.address) }}"
+          - "IP interne de la VM (Fact) : {{ ansible_default_ipv4.address }}"
