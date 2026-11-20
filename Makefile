@@ -23,7 +23,7 @@ PLAYBOOK_DIR := ./playbooks
 LOCAL_INVENTORY := ./inventories/local/hosts.ini
 
 test: up
-	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/test.yml
+	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/docker.yml
 
 
 #*=========================================================================
