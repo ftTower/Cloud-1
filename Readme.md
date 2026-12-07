@@ -2,10 +2,13 @@
 
 Todo:
 
-
 - transformer playbook en roles
-- set le nom de domaine
+- set le nom de domaine + https
 - vault
+- wp init (check)
+- vagrant
+- aws inventory
+- comunity docker decalre as requirement
 
 <!-- - utiliser terraform pour le deploiement -->
 
@@ -44,8 +47,7 @@ Cloud-1/
 ```
 
 
-### AWS 
-
+### AWS
 
 
 >**REBOOT** : conserve l'ip publique
@@ -66,6 +68,4 @@ ssh <user>@<ip publique> -i ~/.ssh/cloud-1-key.pem
 mv ~/Downloads/cloud1-aws.pem ~/.ssh/cloud1-aws.pem
 chmod 400 ~/.ssh/cloud1-aws.pem
 ```
-
-
 
