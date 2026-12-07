@@ -6,7 +6,6 @@
     src_docker_folder: ../docker
     dst_docker_folder: /opt
 
-
   tasks:
     - name : create dest folder
       ansible.builtin.file:
