@@ -1,0 +1,27 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for docker-transfer
+  - name: Create destination folder
+    ansible.builtin.file:
+      path: "{{ dst_docker_folder }}"
+      state: directory
+      mode: '0755'
+
+  - name: Transfer docker folder
+    ansible.builtin.copy:
+      src: "{{ src_docker_folder }}"
+      dest: "{{ dst_docker_folder }}"
+      mode: '0644'
+
+  - name: Générer le fichier .env avec les secrets du Vault
+    ansible.builtin.template:
+      src: "{{ src_docker_folder }}/.env.j2"
+      dest: "{{ dst_docker_folder }}/{{ base_docker_folder }}/.env"
+      mode: '0600'
+
+  - name: Launch docker-compose file
+    community.docker.docker_compose_v2:
+      project_src: "{{ dst_docker_folder }}/{{ base_docker_folder }}"
+      files:
+        - docker-compose.yml
+      state: present
