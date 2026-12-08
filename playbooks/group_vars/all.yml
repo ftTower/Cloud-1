@@ -1,12 +1,12 @@
 ---
-# Default URL: falls back to the inventory host for lab environments.
-# Real deployments (see group_vars/aws_ec2.yml) override this with the domain.
-site_url: "http://{{ ansible_host | default(ansible_default_ipv4.address) }}"
-
+# site_url is defined per deployment group:
+#   group_vars/aws_ec2_sim.yml -> local Vagrant host (URL from ansible_host)
+#   group_vars/aws_ec2.yml     -> AWS host (public domain)
 wp_title: "Cloud-1"
 wp_admin_user: "tauer"
 wp_admin_email: "tauer@student.42.fr"
 
 # Reuse the database password from the Ansible vault instead of keeping a
 # second plaintext secret in a tracked file. vault.yml is loaded by the play.
+
 wp_admin_password: "{{ VAULT_DB_PASSWORD }}"
