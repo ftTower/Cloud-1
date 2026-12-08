@@ -12,7 +12,7 @@
       apt:
         name: aptitude
         state: present
-        update_cache: true
+        cache_valid_time: 3600
 
     - name: Install required system packages
       apt:
@@ -25,7 +25,7 @@
           - python3-venv
           - python3-setuptools
         state: present
-        update_cache: true
+        cache_valid_time: 3600
 
 
     - name: Create keyrings directory
@@ -39,16 +39,11 @@
         url: https://download.docker.com/linux/ubuntu/gpg
         dest: /etc/apt/keyrings/docker.asc
         mode: '0644'
-        force: true
-
-    - name: De-armor Docker GPG key for APT
-      command: gpg --dearmor --yes --output /etc/apt/keyrings/docker.gpg /etc/apt/keyrings/docker.asc
-      args:
-        creates: /etc/apt/keyrings/docker.gpg
+        checksum: "sha256:1500c1f56fa9e26b9b8f42452a553675796ade0807cdce11975eb98170b3a570"
 
     - name: Add Docker repository
       apt_repository:
-        repo: "deb [signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+        repo: "deb [signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
         state: present
         filename: docker
 
@@ -62,14 +57,11 @@
           - docker-compose-plugin
           - python3-docker
         state: present
-        update_cache: true
+        cache_valid_time: 3600
 
-    
     # - name: Install Docker Module for Python
     #   pip:
     #     name: docker
-
-
 
     # - name: Pull default Docker image
     #   community.docker.docker_image:
