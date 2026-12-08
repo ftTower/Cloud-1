@@ -26,10 +26,10 @@ requirements:
 	ansible-galaxy collection install -r requirement.yml
 
 aws-deploy: requirements
-	ansible-playbook -i $(AWS_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml
+	ansible-playbook -i $(AWS_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml --ask-vault-pass
 
 vagrant-deploy: requirements up
-	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml
+	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml --ask-vault-pass
 
 #*=========================================================================
 

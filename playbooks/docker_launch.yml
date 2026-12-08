@@ -1,6 +1,8 @@
 ---
 - hosts: all
   become: true
+  vars_files:
+    - ../vault.yml
   vars:
     base_docker_folder: docker
     src_docker_folder: ../docker
@@ -19,10 +21,12 @@
         dest: "{{ dst_docker_folder }}"
         mode: '0644'
 
-    - name : Secure .env
-      ansible.builtin.file:
-        path: "{{ dst_docker_folder }}/{{ base_docker_folder }}/.env"
+    - name: Générer le fichier .env avec les secrets du Vault
+      ansible.builtin.template:
+        src: "{{ src_docker_folder }}/.env.j2"
+        dest: "{{ dst_docker_folder }}/{{ base_docker_folder }}/.env"
         mode: '0600'
+
 
 
     - name : Launch docker-compose file
@@ -32,20 +36,20 @@
           - docker-compose.yml
         state: present
 
-    - name: Synchroniser l'URL WordPress avec l'IP actuelle de l'inventaire
-      ansible.builtin.command:
-        cmd: >
-          docker compose exec -T wordpress bash -c "
-          if [ ! -f /usr/local/bin/wp ]; then
-            curl -sL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp && chmod +x /usr/local/bin/wp;
-          fi;
-          wp option update {{ item }} 'http://{{ ansible_host | default(ansible_default_ipv4.address) }}' --allow-root"
-      loop:
-        - home
-        - siteurl
-      args:
-        chdir: "{{ dst_docker_folder }}/docker"
-      changed_when: false
+    # - name: Synchroniser l'URL WordPress avec l'IP actuelle de l'inventaire
+    #   ansible.builtin.command:
+    #     cmd: >
+    #       docker compose exec -T wordpress bash -c "
+    #       if [ ! -f /usr/local/bin/wp ]; then
+    #         curl -sL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp && chmod +x /usr/local/bin/wp;
+    #       fi;
+    #       wp option update {{ item }} 'http://{{ ansible_host | default(ansible_default_ipv4.address) }}' --allow-root"
+    #   loop:
+    #     - home
+    #     - siteurl
+    #   args:
+    #     chdir: "{{ dst_docker_folder }}/docker"
+    #   changed_when: false
       
 
     - name: Display machine ip's
