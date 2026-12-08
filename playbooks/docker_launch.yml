@@ -28,6 +28,8 @@
     - name : Launch docker-compose file
       community.docker.docker_compose_v2:
         project_src: "{{ dst_docker_folder }}/{{ base_docker_folder }}"
+        files:
+          - docker-compose.yml
         state: present
 
     - name: Synchroniser l'URL WordPress avec l'IP actuelle de l'inventaire

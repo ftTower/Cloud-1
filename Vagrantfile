@@ -4,7 +4,7 @@ Vagrant.configure("2") do |config|
   # config.vm.box = "generic/ubuntu2204"
 
 
-  config.vm.define "local" do |aws|
+  config.vm.define "ec2-sim" do |aws|
     aws.vm.hostname = "ip-172-31-10-15"
     aws.vm.network "private_network", ip: "192.168.56.10"
 
