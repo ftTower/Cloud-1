@@ -7,6 +7,8 @@
   roles:
       - docker-install 
       - docker-transfer
+      - phpmyadmin-config
+      - docker-launch
       - wordpress-config
 
       # Optionnel : surcharger une variable définie dans defaults/main.yml
