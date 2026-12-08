@@ -15,7 +15,6 @@ halt:
 destroy:
 	VAGRANT_CWD=$(VAGRANT_DIR) vagrant destroy -f
 
-
 #*==== ANSIBLE ============================================================
 
 PLAYBOOK_DIR := ./playbooks
@@ -23,13 +22,15 @@ PLAYBOOK_DIR := ./playbooks
 LOCAL_INVENTORY := ./inventories/local/hosts.ini
 AWS_INVENTORY := ./inventories/aws/hosts.ini
 
+requirements:
+	ansible-galaxy collection install -r requirement.yml
 
-aws-deploy:
+aws-deploy: requirements
 	ansible-playbook -i $(AWS_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml
 
-vagrant-deploy: up
+vagrant-deploy: requirements up
 	ansible-playbook -i $(LOCAL_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml
-
 
 #*=========================================================================
 
+.PHONY: requirements
