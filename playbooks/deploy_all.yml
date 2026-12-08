@@ -1,7 +1,16 @@
+
+# - name: 1. Install and setup Docker 
+#   ansible.builtin.import_playbook: docker_setup.yml
+
+# - name: 2. Transfer and launch Application (Docker)
+#   ansible.builtin.import_playbook: docker_launch.yml
+
 ---
+- name: Déployer mon application
+  hosts: all
+  become: true
 
-- name: 1. Install and setup Docker 
-  ansible.builtin.import_playbook: docker_setup.yml
-
-- name: 2. Transfer and launch Application (Docker)
-  ansible.builtin.import_playbook: docker_launch.yml
+  roles:
+    - role: docker-install
+      # Optionnel : surcharger une variable définie dans defaults/main.yml
+      # mon_port_http: 8080

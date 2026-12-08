@@ -4,18 +4,15 @@ Todo:
 
 - transformer playbook en roles
 - set le nom de domaine + https
-- vagrant
 - aws inventory
 
 ### AWS
-
 
 >**REBOOT** : conserve l'ip publique
 
 >**STOP->START** : changement d'ip publique
 
 >**TERMINATE** : supprime definitivement l'ip publique
-
 
 ## Commandes utiles
 
