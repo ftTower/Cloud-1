@@ -19,6 +19,29 @@
       dest: "{{ dst_docker_folder }}/{{ base_docker_folder }}/.env"
       mode: '0600'
 
+  # nginx basic auth needs an apr1 hash: it does not accept bcrypt ($2y$).
+  # The salt makes the hash deterministic, so the copy task stays idempotent.
+  - name: Generate the phpMyAdmin htpasswd entry
+    ansible.builtin.command:
+      argv:
+        - openssl
+        - passwd
+        - -apr1
+        - -salt
+        - "{{ VAULT_PMA_SALT }}"
+        - -stdin
+      stdin: "{{ VAULT_PMA_PASSWORD }}"
+    register: pma_htpasswd
+    changed_when: false
+    no_log: true
+
+  - name: Install the phpMyAdmin htpasswd file
+    ansible.builtin.copy:
+      content: "{{ VAULT_PMA_USER }}:{{ pma_htpasswd.stdout }}\n"
+      dest: "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/.htpasswd"
+      mode: '0644'
+    no_log: true
+
   - name: Launch docker-compose file
     community.docker.docker_compose_v2:
       project_src: "{{ dst_docker_folder }}/{{ base_docker_folder }}"
