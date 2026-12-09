@@ -2,3 +2,6 @@
 .env
 hosts.ini
 docker/nginx/.htpasswd
+docker/nginx/certs/
+*.pem
+*.key

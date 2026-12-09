@@ -11,6 +11,7 @@
     apt:
       pkg:
         - ca-certificates
+        - openssl
         - curl
         - gnupg
         - software-properties-common

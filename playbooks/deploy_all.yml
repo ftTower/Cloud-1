@@ -5,8 +5,9 @@
   vars_files:
     - ../vault.yml
   roles:
-      - docker-install 
+      - docker-install
       - docker-transfer
+      - nginx-tls
       - phpmyadmin-config
       - docker-launch
       - wordpress-config

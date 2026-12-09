@@ -1,2 +1,4 @@
 ---
-site_url: "http://tauer.fr"
+site_url: "https://tauer.fr"
+tls_common_name: "tauer.fr"
+tls_san: "DNS:tauer.fr"

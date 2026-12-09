@@ -1,0 +1,33 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: Ensure the nginx certificate directory exists
+  ansible.builtin.file:
+    path: "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs"
+    state: directory
+    mode: "0755"
+
+- name: Generate a self-signed certificate and key
+  ansible.builtin.command:
+    argv:
+      - openssl
+      - req
+      - -x509
+      - -nodes
+      - -newkey
+      - rsa:2048
+      - -days
+      - "3650"
+      - -keyout
+      - "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs/server.key"
+      - -out
+      - "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs/server.crt"
+      - -subj
+      - "/CN={{ tls_common_name }}"
+      - -addext
+      - "subjectAltName={{ tls_san }}"
+    creates: "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs/server.crt"
+
+- name: Restrict the private key
+  ansible.builtin.file:
+    path: "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs/server.key"
+    mode: "0600"
