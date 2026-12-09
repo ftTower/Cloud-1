@@ -1,3 +1,10 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # defaults file for nginx-tls
+base_docker_folder: docker
+dst_docker_folder: /opt
+
+tls_common_name: "{{ ansible_host | default(ansible_default_ipv4.address) }}"
+tls_san: "IP:{{ ansible_host | default(ansible_default_ipv4.address) }}"
+# tls_common_name: "domain.fr"
+# tls_san: "DNS:domain.fr"

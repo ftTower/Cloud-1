@@ -1,7 +1,7 @@
 Role Name
 =========
 
-A brief description of the role goes here.
+This role ensure that a Nginx certificate directory exist and generate a self signed certificate with a key
 
 Requirements
 ------------
@@ -11,21 +11,16 @@ Any pre-requisites that may not be covered by Ansible itself or the role should 
 Role Variables
 --------------
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+base_docker_folder: docker
+dst_docker_folder: /opt
 
-Dependencies
-------------
+`tls_common_name: "{{ ansible_host | default(ansible_default_ipv4.address) }}"` : a common name for to identify the main target for certificate tls/ssl.
+`tls_san: "IP:{{ ansible_host | default(ansible_default_ipv4.address) }}"` :  (Subject Alternative Name) identify all other assets authorized to use the tls certificate.
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+> Same vars with a domain name
+>tls_common_name: "domain.fr"
+>tls_san: "DNS:domain.fr"
 
-Example Playbook
-----------------
-
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
-
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
 
 License
 -------
