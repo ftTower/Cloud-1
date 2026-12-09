@@ -5,5 +5,5 @@
     community.docker.docker_compose_v2:
       project_src: "{{ dst_docker_folder }}/{{ base_docker_folder }}"
       files:
-        - docker-compose.yml
+        - "{{ dst_docker_folder }}/{{ base_docker_folder }}/{{ docker_compose_file }}"
       state: present

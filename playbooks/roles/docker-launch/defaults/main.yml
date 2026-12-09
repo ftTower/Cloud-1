@@ -1,3 +1,6 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # defaults file for docker-launch
+  base_docker_folder: docker
+  dst_docker_folder: /opt
+  docker_compose_file: docker-compose.yml
