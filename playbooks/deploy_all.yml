@@ -8,7 +8,7 @@
       - docker-install
       - docker-transfer
       - nginx-tls
-      - phpmyadmin-config
+      - phpmyadmin-auth
       - docker-launch
       - wordpress-config
 

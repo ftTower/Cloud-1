@@ -1,6 +1,6 @@
 #SPDX-License-Identifier: MIT-0
 ---
-# tasks file for phpmyadmin-config
+# tasks file for phpmyadmin-auth
   
   # nginx basic auth needs an apr1 hash: it does not accept bcrypt ($2y$).
   # The salt makes the hash deterministic, so the copy task stays idempotent.
