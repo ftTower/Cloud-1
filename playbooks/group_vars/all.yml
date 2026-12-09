@@ -4,9 +4,5 @@
 #   group_vars/aws_ec2.yml     -> AWS host (public domain)
 wp_title: "Cloud-1"
 wp_admin_user: "tauer"
-wp_admin_email: "tauer@student.42.fr"
-
-# Reuse the database password from the Ansible vault instead of keeping a
-# second plaintext secret in a tracked file. vault.yml is loaded by the play.
-
-wp_admin_password: "{{ VAULT_DB_PASSWORD }}"
+wp_admin_email: "{{ VAULT_WP_ADMINMAIL }}"
+wp_admin_password: "{{ VAULT_WP_PASSWORD }}"
