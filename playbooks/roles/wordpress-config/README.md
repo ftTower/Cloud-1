@@ -2,7 +2,6 @@ Role Name
 =========
 
 This role completes the first-run WordPress setup and makes sure the site's home and site URL match the configured public URL.
-Role Variables
 
 Requirements
 ------------
@@ -14,8 +13,8 @@ The following variables must be present in the Ansible Vault:
 `VAULT_WP_PASSWORD`: WordPress administrator password
 `VAULT_WP_ADMINMAIL`: WordPress administrator email address
 
-Dependencies
-------------
+Role Variables
+--------------
 
 `dst_docker_folder: /opt`: parent directory of the Docker project on the target
 `base_docker_folder: docker`: Docker project directory name
@@ -30,7 +29,3 @@ License
 
 BSD
 
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).

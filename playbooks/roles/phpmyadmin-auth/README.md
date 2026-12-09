@@ -1,12 +1,12 @@
 Role Name
 =========
 
-This role generate the phpMyAdmin htpasswd entry and install the phpMyAdmin htpasswd file
+This role generates the phpMyAdmin `htpasswd` entry and installs the `htpasswd` file.
 
 Requirements
 ------------
 
-Those variables are needed in your ansible vault : 
+The following variables are required in your Ansible Vault:
 
 `VAULT_PMA_SALT: ""`
 `VAULT_WP_PASSWORD: ""`
@@ -15,15 +15,11 @@ Those variables are needed in your ansible vault :
 Role Variables
 --------------
 
-`dst_docker_folder: /opt` : where the docker folder is on the target
-`base_docker_folder: docker` : name of the docker folder
+`dst_docker_folder: /opt`: path to the Docker folder on the target
+`base_docker_folder: docker`: name of the Docker folder
 
 License
 -------
 
 BSD
 
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
