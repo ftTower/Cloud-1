@@ -1,5 +1,7 @@
 # CLOUD-1
 
+[Subject](./.docs/en.subject.pdf)
+
 Todo:
 
 - transformer playbook en roles
@@ -26,3 +28,6 @@ mv ~/Downloads/cloud1-aws.pem ~/.ssh/cloud1-aws.pem
 chmod 400 ~/.ssh/cloud1-aws.pem
 ```
 
+
+> Reset ec2 instance on aws
+![alt text](./.docs/assets/reset.png)
