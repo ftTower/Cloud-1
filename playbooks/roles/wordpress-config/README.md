@@ -1,31 +1,29 @@
 Role Name
 =========
 
-A brief description of the role goes here.
+This role completes the first-run WordPress setup and makes sure the site's home and site URL match the configured public URL.
+Role Variables
 
 Requirements
 ------------
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+The Docker Compose project must already be copied to the target and running. The Compose project must include the `wordpress` service and the `wpcli` service under the `tools` profile.
 
-Role Variables
---------------
+The following variables must be present in the Ansible Vault:
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+`VAULT_WP_PASSWORD`: WordPress administrator password
+`VAULT_WP_ADMINMAIL`: WordPress administrator email address
 
 Dependencies
 ------------
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
-
-Example Playbook
-----------------
-
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
-
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+`dst_docker_folder: /opt`: parent directory of the Docker project on the target
+`base_docker_folder: docker`: Docker project directory name
+`site_url: "https://{{ ansible_host | default(ansible_default_ipv4.address) }}"`: site's URL; can be overridden in `group_vars` for each environment
+`wp_title: "Cloud-1"`: WordPress site title
+`wp_admin_user: "tauer"`: WordPress administrator username
+`wp_admin_password: "{{ VAULT_WP_PASSWORD }}"`: WordPress administrator password from Ansible Vault
+`wp_admin_email: "{{ VAULT_WP_ADMINMAIL }}"`: WordPress administrator email from Ansible Vault
 
 License
 -------
