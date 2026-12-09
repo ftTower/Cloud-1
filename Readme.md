@@ -2,32 +2,44 @@
 
 [Subject](./.docs/en.subject.pdf)
 
-Todo:
 
-- transformer playbook en roles
-- set le nom de domaine + https
-- aws inventory
+## Useful Links
 
-### AWS
+- **https://{ip}/**          : wordpress blog
+- **https://{ip}/wp-admin/** : login page
+- **https://{ip}/phpmyadmin/** : phpmyadmin page (databases administration)
 
->**REBOOT** : conserve l'ip publique
+---
 
->**STOP->START** : changement d'ip publique
+## `Ansible`
 
->**TERMINATE** : supprime definitivement l'ip publique
 
-## Commandes utiles
+## `AWS`
+
+## Useful commands
 
 ```bash
-ssh <user>@<ip publique> -i ~/.ssh/cloud-1-key.pem
-```
-
-- Déplacement de la clé ssh aws
-```bash
+# Move ssh key 
 mv ~/Downloads/cloud1-aws.pem ~/.ssh/cloud1-aws.pem
+# Set the correct permission for the ssh key
 chmod 400 ~/.ssh/cloud1-aws.pem
 ```
 
+```bash
+# SSH to ec2
+ssh <user>@<public-ip> -i ~/.ssh/cloud-1-key.pem
+```
 
-> Reset ec2 instance on aws
+### Management 
+
+#### Public IP behaviour :
+
+- **REBOOT** -> keep the same IP
+- **STOP->START** : Change the IP
+- **TERMINATE** : Delete the IP
+
+> Reset (root directory) `ec2` instance on aws console
 ![alt text](./.docs/assets/reset.png)
+
+
+## `Vagrant` 
