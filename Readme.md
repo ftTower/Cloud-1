@@ -29,7 +29,7 @@ make requirements
 
 The secrets used by the deployment must be present in `vault.yml`. If the file does not exist yet, create it with:
 
-> ![TIPS]
+> [!TIPS]
 > The password for the actual vault is `cloud-1` (no real secret like aws-creds are used)
 
 ```bash
@@ -77,7 +77,7 @@ make destroy
 > Choose a `name` for the key, use the `RSA` algorithm and select the `.pem` format.
 ![create-key](./.docs/assets/create-key.png)
 
-> ![WARNING]
+> [!WARNING]
 > You can download the key only once, so save it carefully, preferably in `~/.ssh/`.
 
 
