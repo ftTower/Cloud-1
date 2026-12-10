@@ -25,6 +25,9 @@ AWS_INVENTORY := ./inventories/aws/hosts.ini
 requirements:
 	ansible-galaxy collection install -r requirement.yml
 
+aws-ping:
+	ansible all -m ping -i $(AWS_INVENTORY)
+
 aws-deploy: requirements
 	ansible-playbook -i $(AWS_INVENTORY) $(PLAYBOOK_DIR)/deploy_all.yml --ask-vault-pass
 

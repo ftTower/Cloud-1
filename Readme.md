@@ -42,4 +42,5 @@ ssh <user>@<public-ip> -i ~/.ssh/cloud-1-key.pem
 ![alt text](./.docs/assets/reset.png)
 
 
-## `Vagrant` 
+## `Vagrant`
+
