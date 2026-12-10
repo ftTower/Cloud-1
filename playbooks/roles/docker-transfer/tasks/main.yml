@@ -12,9 +12,11 @@
       src: "{{ src_docker_folder }}"
       dest: "{{ dst_docker_folder }}"
       mode: '0644'
+    no_log: true
 
   - name: Générer le fichier .env avec les secrets du Vault
     ansible.builtin.template:
       src: "{{ src_docker_folder }}/.env.j2"
       dest: "{{ dst_docker_folder }}/{{ base_docker_folder }}/.env"
       mode: '0600'
+    no_log: true

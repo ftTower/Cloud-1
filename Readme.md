@@ -7,6 +7,7 @@
 
 - **https://{ip}/**          : wordpress blog
 - **https://{ip}/wp-admin/** : login page
+- **https://{ip}/wp-admin/install.php** : Wordpress install page 
 - **https://{ip}/phpmyadmin/** : phpmyadmin page (databases administration)
 
 ---
