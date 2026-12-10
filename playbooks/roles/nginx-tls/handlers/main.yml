@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: Reload nginx
+  ansible.builtin.command:
+    cmd: docker compose exec -T nginx nginx -s reload
+    chdir: "{{ dst_docker_folder }}/{{ base_docker_folder }}"
+  changed_when: false

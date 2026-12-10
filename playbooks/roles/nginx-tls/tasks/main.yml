@@ -6,6 +6,26 @@
     state: directory
     mode: "0755"
 
+- name: Check whether a certificate already exists
+  ansible.builtin.stat:
+    path: "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs/server.crt"
+  register: tls_certificate
+
+- name: Check whether the existing certificate matches the configured host
+  ansible.builtin.command:
+    argv:
+      - openssl
+      - x509
+      - -in
+      - "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs/server.crt"
+      - -noout
+      - "{{ '-checkip' if tls_san is match('^IP:') else '-checkhost' }}"
+      - "{{ tls_common_name }}"
+  register: tls_certificate_check
+  changed_when: false
+  failed_when: false
+  when: tls_certificate.stat.exists
+
 - name: Generate a self-signed certificate and key
   ansible.builtin.command:
     argv:
@@ -25,7 +45,9 @@
       - "/CN={{ tls_common_name }}"
       - -addext
       - "subjectAltName={{ tls_san }}"
-    creates: "{{ dst_docker_folder }}/{{ base_docker_folder }}/nginx/certs/server.crt"
+  when: not tls_certificate.stat.exists or (tls_certificate_check.rc | default(1)) != 0
+  register: tls_certificate_generate
+  notify: Reload nginx
 
 - name: Restrict the private key
   ansible.builtin.file:

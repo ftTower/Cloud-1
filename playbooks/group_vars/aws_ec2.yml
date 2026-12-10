@@ -1,4 +1,6 @@
 ---
-site_url: "https://tauer.fr"
-tls_common_name: "tauer.fr"
-tls_san: "DNS:tauer.fr"
+# AWS deployment: the URL and the self-signed certificate follow the
+# public IP declared as ansible_host in the inventory.
+site_url: "https://{{ ansible_host }}"
+tls_common_name: "{{ ansible_host }}"
+tls_san: "IP:{{ ansible_host }}"

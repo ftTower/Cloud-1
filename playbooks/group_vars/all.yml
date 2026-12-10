@@ -1,7 +1,7 @@
 ---
 # site_url is defined per deployment group:
 #   group_vars/aws_ec2_sim.yml -> local Vagrant host (URL from ansible_host)
-#   group_vars/aws_ec2.yml     -> AWS host (public domain)
+#   group_vars/aws_ec2.yml     -> AWS host (public IP from ansible_host)
 wp_title: "Cloud-1"
 wp_admin_user: "tauer"
 wp_admin_email: "{{ VAULT_WP_ADMINMAIL }}"

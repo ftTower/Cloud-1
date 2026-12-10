@@ -6,7 +6,7 @@ dst_docker_folder: /opt
 base_docker_folder: docker
 
 site_url: "https://{{ ansible_host | default(ansible_default_ipv4.address) }}"
-# site_url: "https://tauer.fr"
+# site_url: "https://domain.fr"
 
 wp_title: "Cloud-1"
 wp_admin_user: "tauer"
