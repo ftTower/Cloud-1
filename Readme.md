@@ -27,16 +27,17 @@ Install the Ansible collection used by the project:
 make requirements
 ```
 
-The secrets used by the deployment must be present in `vault.yml`. If the file does not exist yet, create it with:
+The secrets used by the deployment must be present in `vault.yml`.
 
-> [!TIPS]
+> [!TIP]
 > The password for the actual vault is `cloud-1` (no real secret like aws-creds are used)
 
+The vault contains the WordPress administrator credentials, the phpMyAdmin credentials and the database passwords.
+
 ```bash
+# If the file does not exist yet, create it with:
 ansible-vault create vault.yml
 ```
-
-The vault contains the WordPress administrator credentials, the phpMyAdmin credentials and the database passwords.
 
 ### Local deployment with Vagrant
 
@@ -81,6 +82,18 @@ make destroy
 > You can download the key only once, so save it carefully, preferably in `~/.ssh/`.
 
 
+```bash
+# Move the SSH key
+mv ~/Downloads/cloud-1-key.pem ~/.ssh/cloud-1-key.pem
+# Set the correct permissions for the SSH key
+chmod 400 ~/.ssh/cloud-1-key.pem
+```
+
+```bash
+# Connect to an EC2 instance through SSH
+ssh <user>@<public-ip> -i ~/.ssh/cloud-1-key.pem
+```
+
 The AWS hosts and their public IPs are defined in `inventories/aws/hosts.ini`. The SSH key used by this inventory must exist at `~/.ssh/cloud-1-key.pem`.
 
 Check the SSH connection first:
@@ -96,6 +109,15 @@ make aws-deploy
 ```
 
 The deployment uses the public IP from the inventory to configure the WordPress URL and the self-signed TLS certificate.
+
+#### Public IP behavior
+
+- **REBOOT** -> keep the same IP
+- **STOP -> START** -> change the IP
+- **TERMINATE** -> delete the instance and its IP
+
+> Reset the EC2 instance from the root directory in the AWS console.
+![Reset an EC2 instance](./.docs/assets/reset.png)
 
 ## Useful project links
 
@@ -165,29 +187,3 @@ docker compose logs -f nginx
 
 The persistent data is stored in the Docker volumes `db_data` and `wp_data`.
 
-# AWS
-
-## Useful AWS commands
-
-```bash
-# Move the SSH key
-mv ~/Downloads/cloud-1-key.pem ~/.ssh/cloud-1-key.pem
-# Set the correct permissions for the SSH key
-chmod 400 ~/.ssh/cloud1-aws.pem
-```
-
-```bash
-# Connect to an EC2 instance through SSH
-ssh <user>@<public-ip> -i ~/.ssh/cloud-1-key.pem
-```
-
-## AWS instance management
-
-#### Public IP behavior
-
-- **REBOOT** -> keep the same IP
-- **STOP -> START** -> change the IP
-- **TERMINATE** -> delete the instance and its IP
-
-> Reset the EC2 instance from the root directory in the AWS console.
-![Reset an EC2 instance](./.docs/assets/reset.png)
